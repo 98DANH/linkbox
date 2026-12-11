@@ -1,52 +1,41 @@
-// Configuración centralizada para el template tipo Linktree
-// Todas las variables aquí se propagan a los componentes mediante Astro.props o importación directa
+import type { SiteConfig } from './types';
 
-/**
- * Interfaz de configuración del sitio
- */
-export interface SiteConfig {
-  siteName: string
-  siteDescription: string
-  primaryColor: string
-  fontFamily: string
-  socialLinks: SocialLink[]
-}
+// ============================================================================
+// Edita únicamente los valores de abajo para personalizar tu página.
+// ============================================================================
 
-/**
- * Interfaz para enlaces de redes sociales
- */
-export interface SocialLink {
-  name: string // Nombre de la red (ej: "Twitter", "GitHub", etc.)
-  url: string // URL del perfil
-  icon: string // Nombre del ícono o clase CSS
-}
-
-/**
- * Configuración por defecto del sitio
- */
 export const defaultConfig: SiteConfig = {
-  siteName: "Mi Template Linktree",
-  siteDescription: "Un template inspirado en Linktree y Gravatar, hecho con Astro y CSS vanilla",
-  primaryColor: "#3b82f6",
-  fontFamily: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif",
-  socialLinks: [
-    {
-      name: "Twitter",
-      url: "https://twitter.com",
-      icon: "t",
-    },
-    {
-      name: "GitHub",
-      url: "https://github.com",
-      icon: "g",
-    },
-    {
-      name: "LinkedIn",
-      url: "https://linkedin.com",
-      icon: "l",
-    },
-  ],
-}
+  // --------------------------------------------------------------------------
+  // 1. HEAD / METADATOS (SEO y cómo se ve tu enlace al compartirlo)
+  // --------------------------------------------------------------------------
+  // IMPORTANTE SOBRE LOS FAVICONS:
+  // Los archivos de favicon (favicon.ico, favicon-16x16.png, favicon-32x32.png,
+  // apple-touch-icon.png, android-chrome-*.png y site.webmanifest) están en la
+  // carpeta `public/favicon/` y allí es donde se deben poner o reemplazar.
+  meta: {
+    lang: "es",
+    title: "Mi Template Linktree",
+    description: "Un template inspirado en Linktree y Gravatar, hecho con Astro y CSS vanilla",
+    keywords: "linktree, gravatar, perfil, enlaces, redes sociales",
+    author: "Tu Nombre",
+    themeColor: "#3b82f6",
+    ogImage: "/profile.png",
+    robots: "index, follow",
+  },
 
-// Exportar configuración por defecto (puede ser sobrescrita por variables de entorno si se desea)
-export default defaultConfig
+  // --------------------------------------------------------------------------
+  // 2. FONDO DE LA PÁGINA (Estilo Gravatar)
+  // --------------------------------------------------------------------------
+  // Orden de prioridad automático:
+  //   1. `color`    -> Si está definido, se usa color sólido CSS.
+  //   2. `image`    -> Si no hay `color`, se usa esta imagen (la raíz "/" es `public/`, ej: "/fondo.jpg").
+  //   3. `gradient` -> Si no hay `color` ni `image`, se usa este gradiente CSS.
+  // Deja vacío ("") o comenta la opción que no quieras usar.
+  background: {
+    color: "",
+    image: "",
+    gradient: "linear-gradient(135deg, #0f172a 0%, #1e293b 100%)",
+  },
+};
+
+export default defaultConfig;
