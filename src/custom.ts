@@ -36,6 +36,21 @@ export const defaultConfig: SiteConfig = {
     image: "",
     gradient: "linear-gradient(135deg, #0f172a 0%, #1e293b 100%)",
   },
+
+  // --------------------------------------------------------------------------
+  // 3. AVATAR Y CABECERA DE LA TARJETA PRINCIPAL
+  // --------------------------------------------------------------------------
+  // Foto de perfil (la raíz "/" es `public/`, ej: "/profile.png")
+  avatar: "/profile.png",
+
+  // Imagen de cabecera:
+  //   - Si `image` tiene una ruta (ej: "/cabecera.jpg", recomendado 1280x288), se muestra esa imagen.
+  //   - Si `image` está vacío y `showAvatarBackground` es `true`, se muestra el avatar difuminado con zoom.
+  //   - Si `image` está vacío y `showAvatarBackground` es `false`, no se muestra cabecera.
+  header: {
+    showAvatarBackground: true,
+    image: "",
+  },
 };
 
 export default defaultConfig;

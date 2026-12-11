@@ -41,9 +41,28 @@ export interface BackgroundConfig {
   gradient?: string;
 }
 
+export interface HeaderBannerConfig {
+  /**
+   * Mostrar el fondo del avatar difuminado cuando no hay imagen de cabecera.
+   * `true` = muestra el avatar difuminado y con zoom.
+   * `false` = no muestra cabecera (solo el fondo de la tarjeta).
+   */
+  showAvatarBackground: boolean;
+  /**
+   * Ruta de la imagen de cabecera personalizada (desde `public/`, ej: "/cabecera.jpg").
+   * Tamaño recomendado: 1280 x 288 px.
+   * Si tiene valor, tiene prioridad sobre `showAvatarBackground`.
+   */
+  image?: string;
+}
+
 export interface SiteConfig {
   /** Configuración de etiquetas meta para el <head> */
   meta: SiteMeta;
   /** Configuración del fondo de la página (prioridad: color -> image -> gradient) */
   background: BackgroundConfig;
+  /** Ruta de la foto de perfil / avatar (desde `public/`, ej: "/profile.png") */
+  avatar: string;
+  /** Configuración de la imagen de cabecera de la tarjeta principal */
+  header: HeaderBannerConfig;
 }
