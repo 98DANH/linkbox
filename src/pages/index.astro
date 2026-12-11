@@ -1,37 +1,6 @@
 ---
-// Importar configuración
+import Base from '../layouts/Base.astro';
 import config from '../custom';
-// Importar componentes principales
-import Header from '../components/header/Header.astro';
-import Main from '../components/main/Main.astro';
-import Footer from '../components/footer/Footer.astro';
 ---
 
-<!DOCTYPE html>
-<html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{Astro.siteTitle ?? config.siteName ?? "Mi Template Linktree"}</title>
-    <meta
-      name="description"
-      content={config.siteDescription ?? "Template tipo Linktree en Astro"}
-    />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    {/* Estilos base vanilla con nesting */}
-    <style>
-      :root {
-        --primary-color: ${config.primaryColor ?? "#3b82f6"};
-        --font-family: ${config.fontFamily ?? "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif"};
-        --gap: 1rem;
-      }
-    </style>
-  </head>
-  <body>
-    <Header siteName={config.siteName} primaryColor={config.primaryColor} fontFamily={config.fontFamily} />
-    <main>
-      <Main siteName={config.siteName} primaryColor={config.primaryColor} fontFamily={config.fontFamily} />
-    </main>
-    <Footer siteName={config.siteName} siteDescription={config.siteDescription} primaryColor={config.primaryColor} fontFamily={config.fontFamily} />
-  </body>
-</html>
+<Base config={config} />

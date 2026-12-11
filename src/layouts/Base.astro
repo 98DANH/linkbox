@@ -1,38 +1,97 @@
 ---
-// Layout base para el template tipo Linktree
-// Importa los componentes principales
+import type { SiteConfig, ThemeColors, ThemePreset } from '../types';
+import defaultConfig from '../custom';
 import Head from '../components/head/Head.astro';
 import Header from '../components/header/Header.astro';
 import Main from '../components/main/Main.astro';
 import Footer from '../components/footer/Footer.astro';
-import config from '../custom';
+
+interface Props {
+  config?: SiteConfig;
+}
+
+const { config = defaultConfig } = Astro.props;
+
+const THEME_PRESETS: Record<Exclude<ThemePreset, 'custom'>, ThemeColors> = {
+  classic: { background: '#f5f6f8', surface: '#ffffff', accent: '#1d4ed8' },
+  mocha: { background: '#f4efe9', surface: '#ffffff', accent: '#9a3412' },
+  mint: { background: '#ecfdf5', surface: '#ffffff', accent: '#047857' },
+  mustard: { background: '#111111', surface: '#1c1c1c', accent: '#f59e0b' },
+  midnight: { background: '#0b0d17', surface: '#13172b', accent: '#818cf8' },
+  'molten-gold': { background: '#fff7ed', surface: '#ffffff', accent: '#c2410c' },
+  earth: { background: '#1c241b', surface: '#263125', accent: '#4ade80' },
+  cyber: { background: '#0f172a', surface: '#1e293b', accent: '#f472b6' },
+};
+
+const themeColors: ThemeColors =
+  config.theme.preset === 'custom'
+    ? config.theme.custom
+    : THEME_PRESETS[config.theme.preset];
+
+// Prioridad del fondo de página: color -> image -> gradient -> color del tema
+const pageBackground =
+  config.background.color?.trim() ||
+  (config.background.image?.trim()
+    ? `url('${config.background.image.trim()}') center / cover no-repeat fixed`
+    : '') ||
+  config.background.gradient?.trim() ||
+  themeColors.background;
+
+const colorBg = themeColors.background;
+const colorSurface = themeColors.surface;
+const colorAccent = themeColors.accent;
 ---
 
 <!DOCTYPE html>
-<html lang="es">
+<html lang={config.meta.lang}>
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{Astro.siteTitle ?? config.siteName ?? "Mi Template Linktree"}</title>
-    <meta
-      name="description"
-      content={config.siteDescription ?? "Template tipo Linktree en Astro"}
-    />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <Head siteName={config.siteName} siteDescription={config.siteDescription} primaryColor={config.primaryColor} fontFamily={config.fontFamily} />
+    <Head config={config} />
   </head>
   <body>
-    <Header siteName={config.siteName} primaryColor={config.primaryColor} fontFamily={config.fontFamily} />
-    <main>
-      <Main siteName={config.siteName} primaryColor={config.primaryColor} fontFamily={config.fontFamily} />
-    </main>
-    <Footer siteName={config.siteName} siteDescription={config.siteDescription} primaryColor={config.primaryColor} fontFamily={config.fontFamily} />
-    <style>
-      /* Variables CSS derivadas de custom.ts */
-      :root {
-        --primary-color: ${config.primaryColor ?? "#3b82f6"};
-        --font-family: ${config.fontFamily ?? "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif"};
-        --gap: 1rem;
+    <Header config={config} />
+    <Main config={config} />
+    <Footer config={config} />
+
+    <style
+      is:global
+      define:vars={{
+        colorBg,
+        colorSurface,
+        colorAccent,
+        pageBackground,
+      }}
+    >
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        font-family: var(--text-font, system-ui, sans-serif);
+        scroll-behavior: smooth;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: var(--title-font, system-ui, sans-serif);
+      }
+
+      body {
+        min-height: 100dvh;
+        background: var(--pageBackground);
+        color: #f8fafc;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 2rem 1rem;
+        gap: 1.25rem;
       }
     </style>
   </body>

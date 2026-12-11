@@ -1,0 +1,41 @@
+---
+import type { SiteMeta } from '../../types';
+import defaultConfig from '../../custom';
+
+interface Props {
+  meta?: SiteMeta;
+}
+
+const { meta = defaultConfig.meta } = Astro.props;
+const ogImage = '/open-graph/profile.png';
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>{meta.title}</title>
+<meta name="description" content={meta.description} />
+{meta.keywords && <meta name="keywords" content={meta.keywords} />}
+{meta.author && <meta name="author" content={meta.author} />}
+{meta.themeColor && <meta name="theme-color" content={meta.themeColor} />}
+{meta.robots && <meta name="robots" content={meta.robots} />}
+
+<!-- OpenGraph -->
+<meta property="og:type" content="profile" />
+<meta property="og:locale" content={meta.lang} />
+<meta property="og:title" content={meta.title} />
+<meta property="og:description" content={meta.description} />
+<meta property="og:image" content={ogImage} />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={meta.title} />
+<meta name="twitter:description" content={meta.description} />
+<meta name="twitter:image" content={ogImage} />
+
+<!-- Favicons (ubicados en public/favicon/) -->
+<link rel="icon" type="image/x-icon" href="/favicon/favicon.ico" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png" />
+<link rel="manifest" href="/favicon/site.webmanifest" />

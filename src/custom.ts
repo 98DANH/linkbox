@@ -24,7 +24,22 @@ export const defaultConfig: SiteConfig = {
   },
 
   // --------------------------------------------------------------------------
-  // 2. FONDO DE LA PÁGINA (Estilo Gravatar)
+  // 2. TEMA DE COLORES (Estilo Gravatar: presets o 3 colores personalizados)
+  // --------------------------------------------------------------------------
+  // Opciones de `preset`:
+  //   "classic" | "mocha" | "mint" | "mustard" | "midnight" | "molten-gold" | "earth" | "cyber" | "custom"
+  // Si eliges `"custom"`, se usan los 3 colores de abajo.
+  theme: {
+    preset: "custom",
+    custom: {
+      background: "#0e0e0e",
+      surface: "#0f1423",
+      accent: "#009331",
+    },
+  },
+
+  // --------------------------------------------------------------------------
+  // 3. FONDO DE LA PÁGINA (Estilo Gravatar)
   // --------------------------------------------------------------------------
   // Orden de prioridad automático:
   //   1. `color`    -> Si está definido, se usa color sólido CSS.
@@ -51,6 +66,126 @@ export const defaultConfig: SiteConfig = {
     showAvatarBackground: true,
     image: "",
   },
+
+  // --------------------------------------------------------------------------
+  // 4. DATOS DEL PERFIL
+  // --------------------------------------------------------------------------
+  // Solo `name` es obligatorio; el resto de los campos son opcionales.
+  profile: {
+    name: "Dany Heredia",
+    role: "Project Management & Programador Web",
+    location: "San Ramón de la Nueva Orán",
+    bio: "Una agenda, un poco de conocimiento y muchos proyectos por hacer.",
+    verified: true,
+  },
+
+  // --------------------------------------------------------------------------
+  // 5. REDES SOCIALES
+  // --------------------------------------------------------------------------
+  // Solo escribe tu usuario (sin @) o la URL completa según la red.
+  // El ícono y el enlace se arman automáticamente. Deja vacío ("") o borra
+  // las que no uses; si hay al menos una, se habilita la barra social.
+  social: {
+    threads: "98.danh",
+    linkedin: "in/danh98",
+    github: "98DANH",
+    instagram: "",
+    twitter: "",
+    facebook: "",
+    tiktok: "",
+    twitch: "",
+    telegram: "",
+    whatsapp: "",
+  },
+
+  // --------------------------------------------------------------------------
+  // 6. BOTONES DE ACCIÓN (Compartir, Contacto y Cartera / Saldo)
+  // --------------------------------------------------------------------------
+  // Cada botón aparece solo si su booleano está en `true`.
+  actions: {
+    share: true,
+    contact: true,
+    contactInfo: {
+      whatsapp: "",
+      email: "",
+    },
+    wallet: false,
+    donationUrl: "",
+  },
+
+  // --------------------------------------------------------------------------
+  // 7. ORDEN Y VISIBILIDAD DE LAS SECCIONES DEL MAIN
+  // --------------------------------------------------------------------------
+  // Cambia `order` (1, 2, 3, 4...) para reordenar las secciones y `visible`
+  // (`true` / `false`) para mostrarlas u ocultarlas.
+  sections: {
+    links: { order: 1, visible: true },
+    photos: { order: 2, visible: true },
+    verifiedAccounts: { order: 3, visible: true },
+    interests: { order: 4, visible: true },
+  },
+
+  // --------------------------------------------------------------------------
+  // 8. ENLACES (Sección `links`)
+  // --------------------------------------------------------------------------
+  // Solo necesitas `url`, `name` y `description`. La imagen de vista previa
+  // se cargará automáticamente desde los metadatos OpenGraph del enlace.
+  links: [
+    {
+      url: "https://zentarunning.com",
+      name: "Zenta Running Team",
+      description: "Somos un club de corredores nacido en San Ramón de la Nueva Orán, en el corazón del Valle del Zenta.",
+    },
+  ],
+
+  // --------------------------------------------------------------------------
+  // 9. FOTOS (Sección `photos`)
+  // --------------------------------------------------------------------------
+  // Lista de imágenes para la galería. La raíz "/" apunta a `public/`.
+  photos: [
+    {
+      src: "/profile.png",
+      alt: "Foto de ejemplo",
+    },
+  ],
+
+  // --------------------------------------------------------------------------
+  // 10. CUENTAS VERIFICADAS (Sección `verifiedAccounts`)
+  // --------------------------------------------------------------------------
+  // Si lo dejas vacío ([]), al renderizar puede tomar automáticamente las redes
+  // que configuraste arriba en la sección `social`.
+  verifiedAccounts: [
+    {
+      name: "Threads",
+      label: "threads.net/98.danh",
+      url: "https://www.threads.net/@98.danh",
+      verified: true,
+    },
+    {
+      name: "LinkedIn",
+      label: "linkedin.com/in/danh98",
+      url: "https://www.linkedin.com/in/danh98",
+      verified: true,
+    },
+    {
+      name: "GitHub",
+      label: "github.com/98DANH",
+      url: "https://github.com/98DANH",
+      verified: true,
+    },
+  ],
+
+  // --------------------------------------------------------------------------
+  // 11. INTERESES (Sección `interests`)
+  // --------------------------------------------------------------------------
+  // Lista simple de etiquetas con tus temas o pasatiempos.
+  interests: [
+    "ejecutándose",
+    "ciclismo",
+    "project management",
+    "desarrollo web",
+    "electronics",
+  ],
 };
 
 export default defaultConfig;
