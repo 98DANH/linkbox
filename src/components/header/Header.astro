@@ -1,0 +1,83 @@
+---
+// Importar configuración
+import { defaultConfig } from '../../custom';
+---
+
+<header class="header">
+  <div class="header-content">
+    <h1 class="logo">
+      <a href="/">
+        {Astro.props.siteName ?? defaultConfig.siteName}
+      </a>
+    </h1>
+    
+    <nav class="nav">
+      <ul class="nav-list">
+        {defaultConfig.socialLinks.map((link) => (
+          <li class="nav-item" key={link.url}>
+            <a
+              class="nav-link"
+              href={link.url}
+              target="_blank"
+              rel="noopener"
+            >
+              {link.icon}
+              <span>{link.name}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .header {
+    padding: var(--gap, 1rem);
+    background: var(--primary-color, #3b82f6);
+    color: white;
+  }
+  
+  .header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  
+  .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+  }
+  
+  .logo a {
+    color: white;
+    text-decoration: none;
+  }
+  
+  .nav-list {
+    display: flex;
+    gap: calc(var(--gap, 1rem) * 2);
+    list-style: none;
+  }
+  
+  .nav-item {
+  }
+  
+  .nav-link {
+    color: white;
+    text-decoration: none;
+    font-size: 0.875rem;
+    transition: color 0.2s;
+  }
+  
+  .nav-link:hover {
+    color: var(--secondary-color, #64748b);
+  }
+  
+  .nav-link:focus-visible {
+    outline: 2px solid var(--accent-color, #10b981);
+    outline-offset: 2px;
+  }
+</style>

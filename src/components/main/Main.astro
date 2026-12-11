@@ -1,0 +1,103 @@
+---
+// Importar configuración
+import { defaultConfig } from '../../custom';
+---
+
+<main class="main">
+  <section class="links-grid">
+    <h2 class="section-title">
+      {Astro.props.sectionTitle ?? "Mis Redes Sociales"}
+    </h2>
+    
+    <div class="links-container">
+      {defaultConfig.socialLinks.map((link) => (
+        <article class="link-item" key={link.url}>
+          <a
+            class="link-button"
+            href={link.url}
+            target="_blank"
+            rel="noopener"
+          >
+            <span class="link-icon">{link.icon}</span>
+            <span class="link-text">{link.name}</span>
+          </a>
+        </article>
+      ))}
+    </div>
+  </section>
+</main>
+
+<style>
+  .main {
+    padding: calc(var(--gap, 1rem) * 2) 0;
+  }
+  
+  .links-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--gap, 1rem);
+  }
+  
+  .section-title {
+    text-align: center;
+    margin-bottom: calc(var(--gap, 1rem) * 3);
+    font-size: 1.75rem;
+    color: var(--primary-color, #3b82f6);
+  }
+  
+  .links-container {
+    display: grid;
+    gap: var(--gap, 1rem);
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+  
+  .link-item {
+    background: var(--bg-card, #f8fafc);
+    border-radius: var(--radius, 0.5rem);
+    padding: var(--gap, 1rem);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  
+  .link-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  }
+  
+  .link-button {
+    display: flex;
+    align-items: center;
+    gap: var(--gap, 1rem);
+    padding: var(--gap, 1rem);
+    border-radius: var(--radius, 0.5rem);
+    background: white;
+    text-decoration: none;
+    color: var(--primary-color, #3b82f6);
+    font-weight: 500;
+    transition: background 0.2s, color 0.2s;
+  }
+  
+  .link-button:hover {
+    background: var(--primary-color, #3b82f6);
+    color: white;
+  }
+  
+  .link-button:hover .link-text,
+  .link-button:hover .link-icon {
+    color: white;
+  }
+  
+  .link-icon {
+    font-size: 1.25rem;
+    transition: color 0.2s;
+  }
+  
+  .link-text {
+    font-size: 0.875rem;
+    transition: color 0.2s;
+  }
+  
+  .link-button:focus-visible {
+    outline: 2px solid var(--secondary-color, #64748b);
+    outline-offset: 2px;
+  }
+</style>

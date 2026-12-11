@@ -1,0 +1,51 @@
+---
+// Importar configuración para usar en meta tags
+import { defaultConfig } from '../../custom';
+---
+
+<meta charset="utf-8" />
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1"
+/>
+
+<title>
+  {Astro.props.siteName ?? defaultConfig.siteName}
+</title>
+
+<meta
+  name="description"
+  content={Astro.props.siteDescription ?? defaultConfig.siteDescription}
+/>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family={Astro.props.fontFamily ?? defaultConfig.fontFamily.replace('"', '').replace("'", '')}&display=swap"
+  rel="stylesheet"
+/>
+
+<!-- Favicon -->
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+<!-- Estilos vanilla -->
+<style>
+  /* Reset y base con nesting */
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+  html {
+    font-family: var(--font-family, system-ui);
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    background: var(--bg-color, #fff);
+    color: var(--text-color, #333);
+  }
+</style>
