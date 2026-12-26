@@ -1,0 +1,128 @@
+---
+import type {
+  SectionDisplayConfig,
+  SocialLinksConfig,
+  VerifiedAccountItem,
+} from '../../types';
+import { isSafeHttpUrl } from '../../utils/opengraph';
+import { resolveSocialLinks } from '../../utils/social';
+
+interface Props {
+  accounts?: VerifiedAccountItem[];
+  social?: SocialLinksConfig;
+  section: SectionDisplayConfig;
+}
+
+const { accounts = [], social, section } = Astro.props;
+
+// Si `verifiedAccounts` está vacío, toma automáticamente las redes de `social`
+const resolvedAccounts: VerifiedAccountItem[] =
+  accounts.length > 0
+    ? accounts.filter((item) => isSafeHttpUrl(item.url))
+    : resolveSocialLinks(social).map((item) => ({
+        name: item.label,
+        label: item.url.replace(/^https?:\/\/(www\.)?/, ''),
+        url: item.url,
+        verified: true,
+      }));
+
+const shouldRender = section.visible && resolvedAccounts.length > 0;
+---
+
+{
+  shouldRender && (
+    <section class="card-section" style={`order: ${section.order};`}>
+      <h2 class="section-title">Cuentas verificadas</h2>
+
+      <ul class="accounts-list">
+        {resolvedAccounts.map((account) => (
+          <li class="account-item">
+            <a
+              href={account.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="account-link"
+            >
+              <div class="account-header">
+                <span class="account-name">{account.name}</span>
+                {account.verified !== false && (
+                  <img
+                    src="/Social/verify.svg"
+                    alt="Verificado"
+                    width="16"
+                    height="16"
+                  />
+                )}
+              </div>
+              <span class="account-label">{account.label}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+<style>
+  .card-section {
+    width: 100%;
+    background-color: var(--colorSurface);
+    border-radius: 0.5rem;
+    padding: 1.5rem 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    & .section-title {
+      font-size: 1.15rem;
+      color: #ffffff;
+    }
+
+    & .accounts-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+
+      & .account-item {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+        &:last-child {
+          border-bottom: none;
+        }
+      }
+
+      & .account-link {
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+        padding: 0.9rem 0;
+        text-decoration: none;
+        transition: opacity 0.2s ease;
+
+        &:hover {
+          opacity: 0.85;
+        }
+
+        & .account-header {
+          display: flex;
+          align-items: center;
+          gap: 0.4rem;
+
+          & .account-name {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #ffffff;
+          }
+        }
+
+        & .account-label {
+          font-size: 0.85rem;
+          color: var(--colorAccent);
+          word-break: break-word;
+        }
+      }
+    }
+  }
+</style>
+

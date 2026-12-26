@@ -1,0 +1,55 @@
+---
+import type { HeaderBannerConfig } from '../../types';
+
+interface Props {
+  header: HeaderBannerConfig;
+  avatar: string;
+}
+
+const { header, avatar } = Astro.props;
+const customImage = header.image?.trim();
+const hasBanner = Boolean(customImage || header.showAvatarBackground);
+---
+
+{
+  hasBanner && (
+    <div class="header-banner">
+      {customImage ? (
+        <img
+          src={customImage}
+          alt="Cabecera del perfil"
+          class="banner-image"
+        />
+      ) : (
+        <img
+          src={avatar}
+          alt=""
+          aria-hidden="true"
+          class="banner-image banner-image--blurred"
+        />
+      )}
+    </div>
+  )
+}
+
+<style>
+  .header-banner {
+    width: 100%;
+    height: 9rem;
+    overflow: hidden;
+    position: relative;
+
+    & .banner-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+
+      &.banner-image--blurred {
+        filter: blur(28px) saturate(1.25);
+        transform: scale(1.35);
+      }
+    }
+  }
+</style>
+

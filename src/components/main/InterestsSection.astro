@@ -1,0 +1,61 @@
+---
+import type { SectionDisplayConfig } from '../../types';
+
+interface Props {
+  interests?: string[];
+  section: SectionDisplayConfig;
+}
+
+const { interests = [], section } = Astro.props;
+const validInterests = interests.map((item) => item.trim()).filter(Boolean);
+const shouldRender = section.visible && validInterests.length > 0;
+---
+
+{
+  shouldRender && (
+    <section class="card-section" style={`order: ${section.order};`}>
+      <h2 class="section-title">Intereses</h2>
+
+      <ul class="interests-list">
+        {validInterests.map((interest) => (
+          <li class="interest-chip">{interest}</li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+<style>
+  .card-section {
+    width: 100%;
+    background-color: var(--colorSurface);
+    border-radius: 0.5rem;
+    padding: 1.5rem 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    & .section-title {
+      font-size: 1.15rem;
+      color: #ffffff;
+    }
+
+    & .interests-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+
+      & .interest-chip {
+        padding: 0.35rem 0.75rem;
+        border-radius: 0.25rem;
+        font-size: 0.85rem;
+        color: #cbd5e1;
+        background-color: rgba(255, 255, 255, 0.03);
+        border: 1px solid color-mix(in srgb, var(--colorAccent) 40%, transparent);
+      }
+    }
+  }
+</style>
+

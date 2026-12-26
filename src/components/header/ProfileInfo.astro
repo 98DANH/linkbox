@@ -1,0 +1,40 @@
+---
+import type { ProfileConfig } from '../../types';
+
+interface Props {
+  profile: ProfileConfig;
+}
+
+const { profile } = Astro.props;
+---
+
+<div class="profile-info">
+  <h1 class="profile-name">{profile.name}</h1>
+
+  {profile.role && <p class="profile-role">{profile.role}</p>}
+  {profile.location && <p class="profile-location">{profile.location}</p>}
+</div>
+
+<style>
+  .profile-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+
+    & .profile-name {
+      font-size: 1.75rem;
+      line-height: 1.15;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #ffffff;
+    }
+
+    & .profile-role,
+    & .profile-location {
+      font-size: 0.9rem;
+      line-height: 1.4;
+      color: #cbd5e1;
+    }
+  }
+</style>
+

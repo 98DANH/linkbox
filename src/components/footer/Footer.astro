@@ -1,139 +1,104 @@
 ---
-// Importar configuración
-import { defaultConfig } from '../../custom';
+import type { SiteConfig } from '../../types';
+import defaultConfig from '../../custom';
+
+interface Props {
+  config?: SiteConfig;
+}
+
+const { config = defaultConfig } = Astro.props;
+const currentYear = new Date().getFullYear();
+const authorName = config.meta.author?.trim() || 'Dany Heredia';
+
+const creatorLinks = [
+  { name: 'GitHub', url: 'https://github.com/98DANH' },
+  { name: 'LinkedIn', url: 'https://www.linkedin.com/in/danh98' },
+  { name: 'Threads', url: 'https://www.threads.net/@98.danh' },
+];
 ---
 
-<footer class="footer">
-  <div class="footer-content">
-    <div class="footer-info">
-      <h3 class="footer-title">
-        {Astro.props.siteName ?? defaultConfig.siteName}
-      </h3>
-      <p class="footer-description">
-        {Astro.props.siteDescription ?? defaultConfig.siteDescription}
-      </p>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-legal">
+      <span class="footer-copy">
+        © {currentYear} {authorName} · Box-Link
+      </span>
+      <a
+        href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="footer-license"
+        title="Atribución - NoComercial - SinDerivadas 4.0 Internacional: Prohibida su venta o modificación sin autorización"
+      >
+        Licencia CC BY-NC-ND 4.0 ↗
+      </a>
     </div>
-    
-    <div class="footer-links">
-      <h4 class="footer-subtitle">Enlaces</h4>
-      <ul class="footer-link-list">
-        {defaultConfig.socialLinks.map((link) => (
-          <li class="footer-link-item">
-            <a
-              class="footer-link"
-              href={link.url}
-              target="_blank"
-              rel="noopener"
-            >
-              {link.icon} {link.name}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </div>
-  
-  <div class="footer-bottom">
-    <p class="footer-copyright">
-      © {new Date().getFullYear()} {Astro.props.siteName ?? defaultConfig.siteName}. 
-      Todos los derechos reservados.
-    </p>
+
+    <nav class="footer-social" aria-label="Redes del creador">
+      {creatorLinks.map((link) => (
+        <a
+          href={link.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-link"
+        >
+          {link.name} ↗
+        </a>
+      ))}
+    </nav>
   </div>
 </footer>
 
 <style>
-  .footer {
-    background: var(--bg-footer, #1e293b);
-    color: var(--text-footer, #cbd5e1);
-    padding: calc(var(--gap, 1rem) * 2) 0;
-  }
-  
-  .footer-content {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 var(--gap, 1rem);
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: calc(var(--gap, 1rem) * 2);
-  }
-  
-  .footer-info {
-    text-align: center;
-    align-self: center;
-  }
-  
-  .footer-title {
-    color: white;
-    font-size: 1.5rem;
-    margin-bottom: var(--gap, 1rem);
-  }
-  
-  .footer-description {
-    font-size: 0.875rem;
-    opacity: 0.8;
-    line-height: 1.6;
-  }
-  
-  .footer-links {
-    text-align: left;
-    align-self: center;
-  }
-  
-  .footer-subtitle {
-    color: white;
-    font-size: 0.875rem;
-    margin-bottom: var(--gap, 1rem);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-  }
-  
-  .footer-link-list {
-    list-style: none;
-  }
-  
-  .footer-link-item {
-    margin-bottom: var(--gap, 1rem);
-  }
-  
-  .footer-link {
-    color: var(--link-color, #94a3b8);
-    text-decoration: none;
-    font-size: 0.875rem;
-    transition: color 0.2s;
-    display: flex;
-    align-items: center;
-    gap: var(--gap, 1rem);
-  }
-  
-  .footer-link:hover {
-    color: var(--link-hover, #e2e8f0);
-  }
-  
-  .footer-link::before {
-    content: "";
-    width: 8px;
-    height: 8px;
-    background: currentColor;
-    border-radius: 50%;
-    flex-shrink: 0;
-  }
-  
-  .footer-bottom {
-    margin-top: calc(var(--gap, 1rem) * 3);
-    padding-top: calc(var(--gap, 1rem) * 2);
-    border-top: 1px solid var(--border-footer, #334155);
-    color: var(--text-footer-bottom, #64748b);
-    font-size: 0.75rem;
-    text-align: center;
-  }
-  
-  .footer-copyright {
-    margin: 0;
-  }
-  
-  .footer-link:focus-visible {
-    outline: 2px solid var(--secondary-color, #64748b);
-    outline-offset: 2px;
-    padding: 2px;
+  .site-footer {
+    width: 100%;
+    max-width: 42rem;
+    margin-top: auto;
+    background-color: var(--colorSurface);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 0.5rem;
+    padding: 1rem 1.5rem;
+
+    & .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.25rem;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+    }
+
+    & .footer-legal {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 1rem;
+    }
+
+    & .footer-copy {
+      font-weight: 600;
+      color: #f8fafc;
+    }
+
+    & .footer-license,
+    & .footer-link {
+      color: var(--colorAccent);
+      text-decoration: none;
+      transition: opacity 0.2s ease;
+
+      &:hover {
+        opacity: 0.8;
+        text-decoration: underline;
+      }
+    }
+
+    & .footer-social {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.9rem;
+    }
   }
 </style>
+

@@ -132,7 +132,7 @@ export const defaultConfig: SiteConfig = {
   // se cargará automáticamente desde los metadatos OpenGraph del enlace.
   links: [
     {
-      url: "https://zentarunning.com",
+      url: "https://zentas.run",
       name: "Zenta Running Team",
       description: "Somos un club de corredores nacido en San Ramón de la Nueva Orán, en el corazón del Valle del Zenta.",
     },

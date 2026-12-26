@@ -1,0 +1,91 @@
+---
+import type { SocialLinksConfig } from '../../types';
+import { resolveSocialLinks } from '../../utils/social';
+import SocialIcon from '../blocks/SocialIcon.astro';
+
+interface Props {
+  social?: SocialLinksConfig;
+  verified?: boolean;
+}
+
+const { social, verified = false } = Astro.props;
+const links = resolveSocialLinks(social);
+const showVerified = Boolean(verified && links.length > 0);
+---
+
+{
+  links.length > 0 && (
+    <div class="social-bar" aria-label="Redes sociales">
+      {showVerified && (
+        <span class="verified-badge" title="Perfil verificado">
+          <img
+            src="/Social/verify.svg"
+            alt="Verificado"
+            width="20"
+            height="20"
+          />
+          <span class="separator" aria-hidden="true">—</span>
+        </span>
+      )}
+
+      <ul class="social-list">
+        {links.map((item) => (
+          <li class="social-item">
+            <a
+              href={item.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={item.label}
+              title={item.label}
+              class="social-link"
+            >
+              <SocialIcon name={item.key} size={20} />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+<style>
+  .social-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+
+    & .verified-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+
+      & .separator {
+        color: #64748b;
+        font-size: 0.9rem;
+      }
+    }
+
+    & .social-list {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+
+      & .social-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #f8fafc;
+        opacity: 0.9;
+        transition: opacity 0.2s ease, transform 0.2s ease;
+
+        &:hover {
+          opacity: 1;
+          transform: translateY(-2px);
+        }
+      }
+    }
+  }
+</style>

@@ -1,83 +1,63 @@
 ---
-// Importar configuración
-import { defaultConfig } from '../../custom';
+import type { SiteConfig } from '../../types';
+import defaultConfig from '../../custom';
+import HeaderBanner from './HeaderBanner.astro';
+import ProfileAvatar from './ProfileAvatar.astro';
+import ProfileInfo from './ProfileInfo.astro';
+import SocialBar from './SocialBar.astro';
+import ActionButtons from './ActionButtons.astro';
+
+interface Props {
+  config?: SiteConfig;
+}
+
+const { config = defaultConfig } = Astro.props;
+const hasBanner = Boolean(
+  config.header.image?.trim() || config.header.showAvatarBackground
+);
 ---
 
-<header class="header">
-  <div class="header-content">
-    <h1 class="logo">
-      <a href="/">
-        {Astro.props.siteName ?? defaultConfig.siteName}
-      </a>
-    </h1>
-    
-    <nav class="nav">
-      <ul class="nav-list">
-        {defaultConfig.socialLinks.map((link) => (
-          <li class="nav-item" key={link.url}>
-            <a
-              class="nav-link"
-              href={link.url}
-              target="_blank"
-              rel="noopener"
-            >
-              {link.icon}
-              <span>{link.name}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
+<header class="profile-card">
+  <HeaderBanner header={config.header} avatar={config.avatar} />
+
+  <div class="profile-content">
+    <ProfileAvatar
+      avatar={config.avatar}
+      name={config.profile.name}
+      hasBanner={hasBanner}
+    />
+
+    <ProfileInfo profile={config.profile} />
+
+    <SocialBar social={config.social} verified={config.profile.verified} />
+
+    {config.profile.bio && <p class="profile-bio">{config.profile.bio}</p>}
+
+    <ActionButtons actions={config.actions} profileName={config.profile.name} />
   </div>
 </header>
 
 <style>
-  .header {
-    padding: var(--gap, 1rem);
-    background: var(--primary-color, #3b82f6);
-    color: white;
-  }
-  
-  .header-content {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  
-  .logo {
-    font-size: 1.5rem;
-    font-weight: bold;
-  }
-  
-  .logo a {
-    color: white;
-    text-decoration: none;
-  }
-  
-  .nav-list {
-    display: flex;
-    gap: calc(var(--gap, 1rem) * 2);
-    list-style: none;
-  }
-  
-  .nav-item {
-  }
-  
-  .nav-link {
-    color: white;
-    text-decoration: none;
-    font-size: 0.875rem;
-    transition: color 0.2s;
-  }
-  
-  .nav-link:hover {
-    color: var(--secondary-color, #64748b);
-  }
-  
-  .nav-link:focus-visible {
-    outline: 2px solid var(--accent-color, #10b981);
-    outline-offset: 2px;
+  .profile-card {
+    width: 100%;
+    max-width: 42rem;
+    background-color: var(--colorSurface);
+    border-radius: 0.5rem;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+    & .profile-content {
+      padding: 1.5rem 2rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    & .profile-bio {
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: #e2e8f0;
+    }
   }
 </style>
+
