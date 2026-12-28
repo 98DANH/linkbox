@@ -130,5 +130,5 @@ Componentes que se usan en múltiples secciones:
 2. [x] Completar `package.json` (`name`, `description`, `author`, `license`, `repository`, `homepage`, `keywords`)
 3. [x] Definir y crear archivo `LICENSE` en la raíz
 4. [x] Limpiar archivos legacy sin uso en `src/components/` (`Button.astro`, `Divider.astro`, `SocialLink.astro`)
-5. [ ] Crear documentación `README` en español e inglés (nombre tentativo: **LinkBox**)
+5. [x] Crear documentación `README` en español e inglés (nombre: **LinkBox**)
 6. [ ] Ejecutar `npm run build` y verificar demo en vivo para enviar al catálogo oficial (`astro.build/themes`)
