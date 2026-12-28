@@ -1,5 +1,6 @@
 ---
 import type { HeaderBannerConfig } from '../../types';
+import { withBase } from '../../utils/paths';
 
 interface Props {
   header: HeaderBannerConfig;
@@ -7,7 +8,8 @@ interface Props {
 }
 
 const { header, avatar } = Astro.props;
-const customImage = header.image?.trim();
+const customImage = header.image?.trim() ? withBase(header.image.trim()) : '';
+const avatarSrc = withBase(avatar);
 const hasBanner = Boolean(customImage || header.showAvatarBackground);
 ---
 
@@ -22,7 +24,7 @@ const hasBanner = Boolean(customImage || header.showAvatarBackground);
         />
       ) : (
         <img
-          src={avatar}
+          src={avatarSrc}
           alt=""
           aria-hidden="true"
           class="banner-image banner-image--blurred"

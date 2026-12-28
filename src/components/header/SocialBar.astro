@@ -1,6 +1,7 @@
 ---
 import type { SocialLinksConfig } from '../../types';
 import { resolveSocialLinks } from '../../utils/social';
+import { withBase } from '../../utils/paths';
 import SocialIcon from '../blocks/SocialIcon.astro';
 
 interface Props {
@@ -19,7 +20,7 @@ const showVerified = Boolean(verified && links.length > 0);
       {showVerified && (
         <span class="verified-badge" title="Perfil verificado">
           <img
-            src="/Social/verify.svg"
+            src={withBase('/Social/verify.svg')}
             alt="Verificado"
             width="20"
             height="20"

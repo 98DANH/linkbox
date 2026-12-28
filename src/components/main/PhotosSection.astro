@@ -1,5 +1,6 @@
 ---
 import type { PhotoItem, SectionDisplayConfig } from '../../types';
+import { withBase } from '../../utils/paths';
 
 interface Props {
   photos?: PhotoItem[];
@@ -20,7 +21,7 @@ const shouldRender = section.visible && validPhotos.length > 0;
         {validPhotos.map((photo) => (
           <figure class="photo-item">
             <img
-              src={photo.src}
+              src={withBase(photo.src)}
               alt={photo.alt ?? 'Foto de galería'}
               loading="lazy"
               class="photo-img"

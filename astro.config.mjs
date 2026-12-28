@@ -2,6 +2,8 @@
 import { defineConfig, fontProviders } from 'astro/config';
 
 export default defineConfig({
+  site: 'https://98danh.github.io',
+  base: '/linkbox',
   fonts: [
     {
       provider: fontProviders.google(),

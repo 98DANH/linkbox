@@ -6,6 +6,7 @@ import type {
 } from '../../types';
 import { isSafeHttpUrl } from '../../utils/opengraph';
 import { resolveSocialLinks } from '../../utils/social';
+import { withBase } from '../../utils/paths';
 
 interface Props {
   accounts?: VerifiedAccountItem[];
@@ -47,7 +48,7 @@ const shouldRender = section.visible && resolvedAccounts.length > 0;
                 <span class="account-name">{account.name}</span>
                 {account.verified !== false && (
                   <img
-                    src="/Social/verify.svg"
+                    src={withBase('/Social/verify.svg')}
                     alt="Verificado"
                     width="16"
                     height="16"

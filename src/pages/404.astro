@@ -1,5 +1,6 @@
 ---
 // Página 404 independiente con minijuego estilo Galaga en HTML5 Canvas + JS/CSS vanilla
+import { withBase } from '../utils/paths';
 ---
 
 <!doctype html>
@@ -8,7 +9,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>404 - Página no encontrada</title>
-    <link rel="icon" type="image/x-icon" href="/favicon/favicon.ico" />
+    <link rel="icon" type="image/x-icon" href={withBase('/favicon/favicon.ico')} />
   </head>
   <body>
     <main class="arcade-wrapper">
@@ -18,7 +19,7 @@
         <p>
           Te saliste de órbita. Defiende el sector o vuelve al perfil principal.
         </p>
-        <a href="/" class="home-btn">← Volver al inicio</a>
+        <a href={withBase('/')} class="home-btn">← Volver al inicio</a>
       </header>
 
       <section class="arcade-cabinet" aria-label="Minijuego Galaga 404">
@@ -81,7 +82,7 @@
       </section>
 
       <footer class="arcade-footer">
-        <a href="/" class="home-link">
+        <a href={withBase('/')} class="home-link">
           ← Volver al inicio
         </a>
       </footer>

@@ -1,6 +1,7 @@
 ---
 import type { SiteConfig, ThemeColors, ThemePreset } from '../types';
 import defaultConfig from '../custom';
+import { withBase } from '../utils/paths';
 import Head from '../components/head/Head.astro';
 import Header from '../components/header/Header.astro';
 import Main from '../components/main/Main.astro';
@@ -32,7 +33,7 @@ const themeColors: ThemeColors =
 const pageBackground =
   config.background.color?.trim() ||
   (config.background.image?.trim()
-    ? `url('${config.background.image.trim()}') center / cover no-repeat fixed`
+    ? `url('${withBase(config.background.image.trim())}') center / cover no-repeat fixed`
     : '') ||
   config.background.gradient?.trim() ||
   themeColors.background;
