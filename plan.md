@@ -132,3 +132,4 @@ Componentes que se usan en múltiples secciones:
 4. [x] Limpiar archivos legacy sin uso en `src/components/` (`Button.astro`, `Divider.astro`, `SocialLink.astro`)
 5. [x] Crear documentación `README` en español e inglés (nombre: **LinkBox**)
 6. [ ] Ejecutar `npm run build` y verificar demo en vivo para enviar al catálogo oficial (`astro.build/themes`)
+7. [ ] Ampliar botón/modal de **Donaciones (Cartera/Saldo)** para recibir dinero mediante **Mercado Pago**, **PayPal**, **BTC**, etc.
