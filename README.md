@@ -6,7 +6,7 @@ A fast, lightweight, and customizable **link-in-bio** and personal profile templ
 
 ## Features
 
-- **Centralized configuration:** Edit only [`src/custom.ts`](src/custom.ts) (TypeScript types are separated in [`src/types.ts`](src/types.ts)).
+- **Centralized configuration:** You only need to edit one file: **`src/custom.ts`**.
 - **Gravatar-inspired theme system:** Choose from 8 presets (`classic`, `mocha`, `mint`, `mustard`, `midnight`, `molten-gold`, `earth`, `cyber`) or `custom` with 3 colors (`background`, `surface`, `accent`).
 - **Flexible page background:** Automatic priority fallback (`color` → `image` → `gradient`).
 - **Adaptive profile header:** Custom banner image, blurred & zoomed avatar fallback, or clean card top.
@@ -34,12 +34,104 @@ npm install
 npm run dev
 ```
 
-## Customization
+## How to Customize (`src/custom.ts`)
 
-1. **Profile, colors, social links & sections:** Edit [`src/custom.ts`](src/custom.ts).
-2. **Favicons:** Replace the files inside `public/favicon/` (`favicon.ico`, `favicon-16x16.png`, `favicon-32x32.png`, `apple-touch-icon.png`, `site.webmanifest`).
-3. **Profile image & photos:** Place your images in `public/` and reference them from `/` (e.g. `"/profile.png"`).
-4. **Fonts:** Update `fonts` in [`astro.config.mjs`](astro.config.mjs) (`--title-font` and `--text-font`).
+You don't need to touch HTML or CSS. To personalize your page:
+
+1. Open the **`src`** folder in your project.
+2. Open the file **`custom.ts`** (`src/custom.ts`).
+3. Edit the values inside `defaultConfig` and save the file.
+
+### What each option in `src/custom.ts` does
+
+| Section | Option | What it does |
+| :--- | :--- | :--- |
+| **`meta`** | `lang`, `title`, `description`, `keywords`, `author`, `themeColor`, `ogImage`, `robots` | Controls browser tab title, Google search description, mobile browser bar color, and social sharing metadata. |
+| **`theme`** | `preset`, `custom` (`background`, `surface`, `accent`) | Choose one of the 8 built-in presets or `"custom"` to set your own 3 colors: page background, card surface, and accent color. |
+| **`background`** | `color`, `image`, `gradient` | Overrides the page background in priority order: solid `color` → `image` (from `public/`, e.g. `"/bg.jpg"`) → CSS `gradient`. Leave empty (`""`) to use `theme`. |
+| **`avatar`** | `"/profile.png"` | Path to your profile photo. Put your image in `public/` and reference it starting with `/` (e.g. `"/my-photo.jpg"`). |
+| **`header`** | `showAvatarBackground`, `image` | Top banner of your profile card. If `image` is set (e.g. `"/banner.jpg"`), it shows that image. If empty and `showAvatarBackground` is `true`, it blurs and zooms your avatar. If `false`, no banner is shown. |
+| **`profile`** | `name` *(required)*, `role`, `location`, `bio`, `verified` | Your display name, job title/subtitle, city, short bio, and verified badge (`true`/`false`, shown when at least one social network is active). |
+| **`social`** | `threads`, `linkedin`, `github`, `instagram`, `twitter`, `facebook`, `tiktok`, `twitch`, `telegram`, `whatsapp` | Enter only your username (without `@`) or full URL. Leave empty (`""`) or delete the ones you don't use. Icons and links are built automatically. |
+| **`actions`** | `share`, `contact`, `contactInfo` (`whatsapp`, `email`), `wallet`, `donationUrl` | Enables action buttons under your bio: **Share** modal, **Contact** modal (WhatsApp/Email), and **Wallet** modal (custom donation link). |
+| **`sections`** | `links`, `photos`, `verifiedAccounts`, `interests` | Controls each section's display order (`order: 1, 2, 3, 4`) and visibility (`visible: true` or `false`). |
+| **`links`** | `url`, `name`, `description` | Featured links list. Preview images are fetched automatically from each site's OpenGraph metadata. |
+| **`photos`** | `src`, `alt` | Photo gallery items. Place images in `public/` and reference them with `/` (e.g. `"/gallery/1.jpg"`). |
+| **`verifiedAccounts`** | `name`, `label`, `url`, `verified` | List of verified accounts. If left empty (`[]`) and `visible: true`, it automatically uses the networks from `social`. |
+| **`interests`** | `["tag1", "tag2"]` | Simple list of interest tags/chips. |
+
+### Minimal `src/custom.ts` Template (Copy & Paste)
+
+If you want to start from scratch with the bare minimum, replace the contents of **`src/custom.ts`** with this:
+
+```ts
+import type { SiteConfig } from './types';
+
+export const defaultConfig: SiteConfig = {
+  meta: {
+    lang: "en",
+    title: "Your Name",
+    description: "My personal links and profile page.",
+    author: "Your Name",
+  },
+  theme: {
+    preset: "midnight",
+    custom: {
+      background: "#0e0e0e",
+      surface: "#0f1423",
+      accent: "#009331",
+    },
+  },
+  background: {
+    color: "",
+    image: "",
+    gradient: "",
+  },
+  avatar: "/profile.png",
+  header: {
+    showAvatarBackground: true,
+    image: "",
+  },
+  profile: {
+    name: "Your Name",
+    role: "Your Role or Title",
+    bio: "A short bio about yourself.",
+    verified: true,
+  },
+  social: {
+    github: "your-username",
+    instagram: "your.user",
+  },
+  actions: {
+    share: true,
+    contact: false,
+    wallet: false,
+  },
+  sections: {
+    links: { order: 1, visible: true },
+    photos: { order: 2, visible: false },
+    verifiedAccounts: { order: 3, visible: false },
+    interests: { order: 4, visible: false },
+  },
+  links: [
+    {
+      url: "https://example.com",
+      name: "My Website",
+      description: "Short description of this link.",
+    },
+  ],
+  photos: [],
+  verifiedAccounts: [],
+  interests: [],
+};
+
+export default defaultConfig;
+```
+
+### Other Files You Can Customize
+
+- **Favicons:** Replace the files inside `public/favicon/` (`favicon.ico`, `favicon-16x16.png`, `favicon-32x32.png`, `apple-touch-icon.png`, `site.webmanifest`).
+- **Fonts:** Update `fonts` in [`astro.config.mjs`](astro.config.mjs) (`--title-font` and `--text-font`).
 
 ## Commands
 
