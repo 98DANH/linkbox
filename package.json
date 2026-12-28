@@ -1,7 +1,27 @@
 {
-  "name": "box-link",
+  "name": "linkbox",
   "type": "module",
   "version": "0.0.1",
+  "description": "A fast, customizable link-in-bio and profile landing page template inspired by Gravatar and Linktree, built with Astro and vanilla CSS.",
+  "author": "danh <https://github.com/98DANH>",
+  "license": "CC-BY-NC-ND-4.0",
+  "homepage": "https://98danh.github.io/linkbox",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/98DANH/linkbox.git"
+  },
+  "keywords": [
+    "withastro",
+    "astro",
+    "astro-theme",
+    "astro-template",
+    "link-in-bio",
+    "linktree",
+    "gravatar",
+    "profile-page",
+    "personal-site",
+    "vanilla-css"
+  ],
   "engines": {
     "node": ">=22.23.4"
   },

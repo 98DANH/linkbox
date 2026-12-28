@@ -120,9 +120,15 @@ Componentes que se usan en múltiples secciones:
 7. [x] Testing y verificación final - build exitoso y dev server funcionando
 
 ## Estado Actual
-- Template tipo Linktree completamente funcional en Astro 7.5.0
-- CSS vanilla con nesting en todos los componentes
-- Configuración centralizada en `custom.ts` (nombre, descripción, redes sociales, colores, fuentes)
-- Componentes: header, main, footer con enlaces dinámicas desde custom.ts
-- Build exitoso y dev server funcionando en http://localhost:4321
-- Sin dependencias externas extra - solo Astro y CSS vanilla
+- Template tipo Linktree/Gravatar en Astro 7.5.0 con CSS vanilla y nesting
+- Configuración centralizada en `src/custom.ts` y tipos en `src/types.ts`
+- Fuentes de Astro (`Anton` y `Josefin Sans`) y OpenGraph dinámico con `astro-og-canvas`
+- Componentes atomizados en `head/`, `header/`, `main/`, `footer/` y `blocks/`
+
+## Próximas Tareas (Publicación como Plantilla Oficial Astro)
+1. [x] Crear minijuego estilo **Galaga** independiente en `src/pages/404.astro` (HTML5 `<canvas>` + JS/CSS vanilla, sin dependencias externas)
+2. [x] Completar `package.json` (`name`, `description`, `author`, `license`, `repository`, `homepage`, `keywords`)
+3. [x] Definir y crear archivo `LICENSE` en la raíz
+4. [x] Limpiar archivos legacy sin uso en `src/components/` (`Button.astro`, `Divider.astro`, `SocialLink.astro`)
+5. [ ] Crear documentación `README` en español e inglés (nombre tentativo: **LinkBox**)
+6. [ ] Ejecutar `npm run build` y verificar demo en vivo para enviar al catálogo oficial (`astro.build/themes`)
