@@ -20,7 +20,7 @@ export const defaultConfig: SiteConfig = {
       "Plantilla rápida y personalizable tipo Linktree e inspirada en Gravatar, hecha con Astro y CSS vanilla.",
     keywords: "linkbox, linktree, gravatar, astro, perfil, enlaces",
     author: "LinkBox",
-    themeColor: "#009331",
+    themeColor: "#0e0e0e",
     ogImage: "/open-graph/profile.png",
     robots: "index, follow",
   },

@@ -32,8 +32,7 @@ const { config = defaultConfig } = Astro.props;
 
 <style>
   .main-sections {
-    width: 100%;
-    max-width: 42rem;
+    width: min(100% - 2rem, 42rem);
     display: flex;
     flex-direction: column;
     gap: 1.25rem;

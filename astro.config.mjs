@@ -7,13 +7,15 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.google(),
-      name: 'Anton',
+      name: 'Inter',
       cssVariable: '--title-font',
+      weights: [400, 500, 600, 700],
     },
     {
       provider: fontProviders.google(),
       name: 'Josefin Sans',
       cssVariable: '--text-font',
+      weights: [400, 500, 600, 700],
     },
   ],
 });

@@ -1,6 +1,6 @@
 ---
-import type { SiteConfig } from '../../types';
-import defaultConfig from '../../custom';
+import type { SiteConfig } from "../../types";
+import defaultConfig from "../../custom";
 
 interface Props {
   config?: SiteConfig;
@@ -8,12 +8,12 @@ interface Props {
 
 const { config = defaultConfig } = Astro.props;
 const currentYear = new Date().getFullYear();
-const authorName = config.meta.author?.trim() || 'Dany Heredia';
+const authorName = config.meta.author?.trim() || "Dany Heredia";
 
 const creatorLinks = [
-  { name: 'GitHub', url: 'https://github.com/98DANH' },
-  { name: 'LinkedIn', url: 'https://www.linkedin.com/in/danh98' },
-  { name: 'Threads', url: 'https://www.threads.net/@98.danh' },
+  { name: "GitHub", url: "https://github.com/98DANH" },
+  { name: "LinkedIn", url: "https://www.linkedin.com/in/danh98" },
+  { name: "Threads", url: "https://www.threads.net/@98.danh" },
 ];
 ---
 
@@ -21,7 +21,7 @@ const creatorLinks = [
   <div class="footer-inner">
     <div class="footer-legal">
       <span class="footer-copy">
-        © {currentYear} {authorName} · Box-Link
+        © {currentYear} {authorName} · LinkBox
       </span>
       <a
         href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es"
@@ -52,14 +52,14 @@ const creatorLinks = [
 <style>
   .site-footer {
     width: 100%;
-    max-width: 42rem;
     margin-top: auto;
     background-color: var(--colorSurface);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 0.5rem;
     padding: 1rem 1.5rem;
 
     & .footer-inner {
+      width: 100%;
+      max-width: 64rem;
+      margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -101,4 +101,3 @@ const creatorLinks = [
     }
   }
 </style>
-
